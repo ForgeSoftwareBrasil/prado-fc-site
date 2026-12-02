@@ -13,7 +13,7 @@ function Seta() {
   );
 }
 
-const SELECT = "h-12 w-full appearance-none rounded-lg border border-roxo-claro bg-noite-profunda pr-10 pl-3.5 text-[15px] font-semibold";
+const SELECT = "h-12 w-full appearance-none border border-fio bg-noite-profunda pr-10 pl-3.5 text-[15px] font-semibold transition-colors hover:border-turquesa";
 
 /** Filtros na URL (?temporada=2026&competicao=<id>), para o link ser compartilhável. */
 export function StatsFilters({ temporadas, competicoes, temporada, competicaoId }: Props) {
@@ -56,7 +56,7 @@ export function StatsFilters({ temporadas, competicoes, temporada, competicaoId 
         </span>
       </label>
       <noscript>
-        <button type="submit" className="self-end rounded-lg bg-turquesa px-4 py-3 font-extrabold text-noite">
+        <button type="submit" className="self-end bg-turquesa px-4 py-3 font-extrabold text-noite">
           Filtrar
         </button>
       </noscript>

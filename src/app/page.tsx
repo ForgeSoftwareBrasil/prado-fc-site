@@ -1,133 +1,184 @@
 import Image from "next/image";
-import { MatchCard } from "@/components/jogos/MatchCard";
-import { ResultCard } from "@/components/jogos/ResultCard";
-import { SponsorStrip } from "@/components/layout/SponsorStrip";
-import { NewsCard } from "@/components/noticias/Noticias";
+import { Countdown } from "@/components/jogos/Countdown";
+import { FaixaJogos } from "@/components/jogos/FaixaJogos";
+import { JogoCard } from "@/components/jogos/JogoCard";
+import { PRADO, TeamCrest } from "@/components/jogos/Placar";
+import { NoticiaLinha } from "@/components/noticias/Noticias";
 import { Button } from "@/components/ui/Button";
-import { ChevronDivider, DivisasFundo } from "@/components/ui/Chevron";
+import { DivisaFaixa, RECORTE_DIVISA } from "@/components/ui/Chevron";
 import { DuotoneImage } from "@/components/ui/DuotoneImage";
-import { SectionTitle } from "@/components/ui/SectionTitle";
-import { getProximosJogos, getUltimoResultado } from "@/lib/data/jogos";
+import { SectionTitle, Vazio } from "@/components/ui/SectionTitle";
+import { getProximosJogos, getResultados } from "@/lib/data/jogos";
 import { getNoticias } from "@/lib/data/noticias";
-import { getPatrocinadores } from "@/lib/data/patrocinadores";
-import { formatarDataHora } from "@/lib/format";
+import { formatarDiaExtenso, formatarHora } from "@/lib/format";
 import { MASCOTE_ATIVA, WHATSAPP_URL } from "@/lib/site";
 import type { Jogo } from "@/types/database";
 
 export const revalidate = 300;
 
-const Vazio = ({ children }: { children: React.ReactNode }) => (
-  <p className="rounded-2xl border border-dashed border-roxo px-5 py-8 text-center text-texto-2">{children}</p>
-);
+// Escudos do confronto: 80 px no celular, 128 px no desktop (o TeamCrest fixa o tamanho inline)
+const CREST = "flex size-20 items-center justify-center lg:size-32 [&>*]:!size-full";
 
-function Hero({ proximo, ultimo }: { proximo?: Jogo; ultimo: Jogo | null }) {
+/** PRA / DO entrando letra por letra. */
+function Letreiro() {
+  let i = 0;
   return (
-    <section aria-labelledby="destaque" className="relative overflow-hidden">
-      {/* Imagem: em cima no celular, metade direita no desktop */}
-      <div className="relative h-[537px] lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[51.4%]">
-        {MASCOTE_ATIVA ? (
-          <Image src="/mascote/harpia.webp" alt="A harpia, mascote do Prado, pousada no travessão de um gol" fill priority sizes="(min-width: 1024px) 740px, 100vw" className="object-cover object-[50%_20%]" />
-        ) : (
-          <>
-            <DuotoneImage src="/fotos/elenco-amistoso-pb-roxo.webp" alt="Elenco do Prado FC reunido no campo" sizes="(min-width: 1024px) 740px, 100vw" priority className="absolute inset-0" />
-            <DivisasFundo className="top-10 left-1/2 w-[110%] -translate-x-1/2 opacity-70 lg:top-24" />
-            <Image src="/brand/escudo-prado.png" alt="" width={300} height={382} className="absolute top-[92px] left-1/2 h-[204px] w-40 -translate-x-1/2 drop-shadow-2xl lg:top-1/2 lg:h-[382px] lg:w-[300px] lg:-translate-y-[60%]" />
-          </>
-        )}
-        <div aria-hidden className="absolute inset-x-0 bottom-0 h-[200px] bg-linear-to-b from-noite/0 via-noite/75 to-noite lg:h-[200px] lg:via-noite/0" />
-        <div aria-hidden className="absolute inset-y-0 left-0 hidden w-[46%] bg-linear-to-r from-noite to-noite/0 lg:block" />
-      </div>
-      {!MASCOTE_ATIVA && <DivisasFundo className="bottom-0 -left-10 hidden w-[720px] opacity-35 lg:block" />}
+    <span aria-hidden className="titulo block text-[6.5rem] leading-[0.9] lg:text-[11rem]">
+      {["PRA", "DO"].map((linha) => (
+        <span key={linha} className="block">
+          {[...linha].map((l) => (
+            <span key={i} className="anim-letra inline-block" style={{ "--i": i++ } as React.CSSProperties}>
+              {l}
+            </span>
+          ))}
+        </span>
+      ))}
+    </span>
+  );
+}
 
-      <div className="relative mx-auto -mt-[169px] flex max-w-[1440px] flex-col items-center gap-7 px-4 pb-12 lg:mt-0 lg:min-h-[760px] lg:items-start lg:px-20 lg:pt-16 lg:pb-20">
-        <h1 id="destaque" className="text-center lg:text-left">
+/** A "pose": foto do elenco (ou a harpia) recortada em divisas na base. */
+function Pose() {
+  return (
+    <div className="relative h-[38svh] min-h-[290px] [--altura-divisa:44px] lg:sticky lg:top-21 lg:h-[calc(100svh-84px)] lg:min-h-[640px] lg:[--altura-divisa:72px]">
+      {/* Revelação de baixo para cima por fora; o recorte em divisas por dentro */}
+      <div className="anim-revelar absolute inset-0">
+        <div className="absolute inset-0" style={{ clipPath: RECORTE_DIVISA }}>
           {MASCOTE_ATIVA ? (
-            <span className="font-cinzel text-[30px] leading-[1.15] font-semibold tracking-[0.12em] text-prata uppercase lg:text-5xl lg:leading-[1.1]">
-              Alguém está
-              <br />
-              <span className="text-turquesa">de olho.</span>
-            </span>
+            <Image src="/mascote/harpia.webp" alt="A harpia, mascote do Prado, pousada no travessão de um gol" fill priority sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover object-[50%_20%]" />
           ) : (
-            <span className="titulo text-5xl lg:text-7xl lg:leading-[0.95]">
-              Foco, garra
-              <br />
-              <span className="text-turquesa">e amizade</span>
-            </span>
-          )}
-          <span className="sr-only"> · Prado FC</span>
-        </h1>
-        <div className="w-full max-w-[358px] sm:max-w-[520px]">
-          {proximo ? (
-            <MatchCard jogo={proximo} chamada="Próximo jogo" contagem />
-          ) : ultimo ? (
-            <ResultCard jogo={ultimo} />
-          ) : (
-            <Vazio>Nenhum jogo agendado.</Vazio>
+            <DuotoneImage src="/fotos/elenco-amistoso-pb-roxo.webp" alt="Elenco do Prado FC reunido no campo" sizes="(min-width: 1024px) 50vw, 100vw" priority className="absolute inset-0" />
           )}
         </div>
       </div>
-    </section>
+      <DivisaFaixa />
+      {!MASCOTE_ATIVA && (
+        <p className="absolute bottom-[calc(var(--altura-divisa)+20px)] left-4 lg:bottom-[calc(var(--altura-divisa)+48px)] lg:left-12">
+          <Letreiro />
+        </p>
+      )}
+    </div>
+  );
+}
+
+/** A "resposta": o próximo jogo (ou o último resultado, se não houver jogo marcado). */
+function Resposta({ proximo, ultimo }: { proximo?: Jogo; ultimo?: Jogo }) {
+  const jogo = proximo ?? ultimo;
+  const passo = (i: number) => ({ "--i": i }) as React.CSSProperties;
+  return (
+    <div className="flex flex-1 flex-col gap-5 px-4 pt-9 pb-14 lg:justify-center lg:gap-9 lg:px-16 lg:py-20">
+      {MASCOTE_ATIVA && (
+        <p aria-hidden className="anim-resposta font-cinzel text-[28px] leading-[1.15] font-semibold tracking-[0.12em] text-prata uppercase lg:text-5xl" style={passo(0)}>
+          Alguém está
+          <br />
+          <span className="text-turquesa">de olho.</span>
+        </p>
+      )}
+
+      <div aria-hidden className="anim-fio h-px bg-turquesa" />
+
+      {jogo ? (
+        <>
+          <div className="anim-resposta flex items-center justify-between" style={passo(1)}>
+            <span className={CREST}>
+              <TeamCrest {...PRADO} tamanho={128} />
+            </span>
+            {proximo ? (
+              <span aria-hidden className="titulo text-5xl text-turquesa lg:text-7xl">×</span>
+            ) : (
+              <p className="titulo text-6xl">
+                {ultimo!.gols_prado}
+                <span className="mx-2 text-turquesa">:</span>
+                {ultimo!.gols_adversario}
+              </p>
+            )}
+            <span className={CREST}>
+              <TeamCrest nome={jogo.adversario.nome} escudoUrl={jogo.adversario.escudo_url} sigla={jogo.adversario.sigla} tamanho={128} />
+            </span>
+          </div>
+
+          <h2 className="anim-resposta titulo text-[2.75rem] leading-[0.92] text-balance lg:text-7xl" style={passo(2)}>
+            Prado <span className="text-turquesa">×</span> {jogo.adversario.nome}
+          </h2>
+
+          <p className="anim-resposta text-base leading-6 text-texto-2 lg:text-lg" style={passo(3)}>
+            <time dateTime={jogo.data_hora}>
+              {formatarDiaExtenso(jogo.data_hora)} · {formatarHora(jogo.data_hora)}
+            </time>
+            <br />
+            {jogo.local}
+            <span className="text-texto-3">
+              {" · "}
+              {jogo.rodada ? `${jogo.rodada} · ${jogo.competicao.nome}` : jogo.competicao.nome}
+            </span>
+          </p>
+
+          {proximo && (
+            <div className="anim-resposta" style={passo(4)}>
+              {proximo.status === "adiado" ? <p className="titulo border-y border-fio py-4 text-4xl text-turquesa-claro">Jogo adiado</p> : <Countdown dataHora={proximo.data_hora} />}
+            </div>
+          )}
+        </>
+      ) : (
+        <Vazio>Nenhum jogo agendado.</Vazio>
+      )}
+    </div>
   );
 }
 
 export default async function Home() {
-  const [proximos, ultimo, noticias, patrocinadores] = await Promise.all([
-    getProximosJogos({ limite: 3 }),
-    getUltimoResultado(),
-    getNoticias({ limite: 3 }),
-    getPatrocinadores(),
-  ]);
+  const [proximos, resultados, noticias] = await Promise.all([getProximosJogos({ limite: 4 }), getResultados({ limite: 8 }), getNoticias({ limite: 3 })]);
+  const proximo = proximos[0];
+  const faixa = [...resultados].reverse().concat(proximos);
 
   return (
     <>
-      <Hero proximo={proximos[0]} ultimo={ultimo} />
-
-      <div className="mx-auto grid max-w-[1440px] lg:grid-cols-2 lg:gap-10 lg:px-20 lg:pt-18 lg:pb-20">
-        <section aria-labelledby="ultimo" className="flex flex-col gap-5 px-4 pt-10 pb-12 lg:gap-6 lg:p-0">
-          <SectionTitle id="ultimo" titulo="Último resultado" chapeu={ultimo ? formatarDataHora(ultimo.data_hora).split(" · ")[0] : undefined} />
-          {ultimo ? <ResultCard jogo={ultimo} /> : <Vazio>Nenhum jogo encerrado ainda.</Vazio>}
-        </section>
-        <ChevronDivider className="lg:hidden" />
-        <section aria-labelledby="proximos" className="flex flex-col gap-5 bg-noite-profunda px-4 pt-10 pb-12 lg:gap-6 lg:bg-transparent lg:p-0">
-          <SectionTitle id="proximos" titulo="Próximos jogos" chapeu="Agenda do Prado" link={{ href: "/jogos", texto: "Ver todos" }} />
-          {proximos.length ? proximos.map((j) => <MatchCard key={j.id} jogo={j} />) : <Vazio>Nenhum jogo agendado.</Vazio>}
-          <Button href="/jogos" variante="secundario" className="lg:hidden">
-            Ver todos os jogos
-          </Button>
-        </section>
-      </div>
-
-      <ChevronDivider className="hidden lg:block" />
-
-      <section aria-labelledby="noticias" className="lg:bg-noite-profunda">
-        <div className="mx-auto flex max-w-[1440px] flex-col gap-5 px-4 pt-12 pb-12 lg:gap-7 lg:px-20 lg:pt-18 lg:pb-22">
-          <SectionTitle id="noticias" titulo="Notícias" chapeu="Do vestiário" link={{ href: "/noticias", texto: "Ver todas" }} />
-          {noticias.length ? (
-            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {noticias.map((n) => (
-                <NewsCard key={n.id} noticia={n} />
-              ))}
-            </div>
-          ) : (
-            <Vazio>Nenhuma notícia publicada ainda.</Vazio>
-          )}
-          <Button href="/noticias" variante="secundario" className="lg:hidden">
-            Ver todas as notícias
-          </Button>
+      <section aria-labelledby="destaque" className="mx-auto grid max-w-[1440px] lg:grid-cols-2">
+        <h1 id="destaque" className="sr-only">
+          Prado FC{proximo ? ` · próximo jogo contra ${proximo.adversario.nome}` : ""}
+        </h1>
+        <Pose />
+        {/* A dobra da página dupla, só no desktop */}
+        <div className="relative flex min-w-0 flex-col">
+          <div aria-hidden className="anim-fio-v absolute inset-y-0 left-0 hidden w-px bg-turquesa lg:block" />
+          <Resposta proximo={proximo} ultimo={resultados[0]} />
         </div>
       </section>
 
-      <SponsorStrip patrocinadores={patrocinadores} />
+      <section aria-labelledby="agenda" className="mx-auto flex max-w-[1440px] flex-col gap-6 px-4 pt-6 pb-14 md:px-20 md:pt-14">
+        <SectionTitle id="agenda" titulo="Agenda" link={{ href: "/jogos", texto: "Todos os jogos" }} />
+        {faixa.length ? (
+          <FaixaJogos rotulo="Últimos resultados e próximos jogos">
+            {faixa.map((j) => (
+              <JogoCard key={j.id} jogo={j} destaque={j.id === proximo?.id} />
+            ))}
+          </FaixaJogos>
+        ) : (
+          <Vazio>Nenhum jogo cadastrado ainda.</Vazio>
+        )}
+      </section>
 
-      <section aria-labelledby="jogue" className="relative overflow-hidden">
-        <DivisasFundo className="right-[-40px] bottom-[-110px] w-[430px] opacity-45 lg:right-0 lg:bottom-[-90px] lg:w-[720px]" />
-        <div className="relative mx-auto flex max-w-[1440px] flex-col gap-4 px-4 py-14 lg:flex-row lg:items-center lg:justify-between lg:gap-12 lg:px-20 lg:py-24">
-          <div className="flex max-w-[720px] flex-col gap-4">
-            <p className="rotulo text-turquesa">Bora pro jogo</p>
-            <h2 id="jogue" className="titulo text-5xl lg:text-7xl lg:leading-[0.95]">
-              Jogue com a gente
+      <section aria-labelledby="noticias" className="mx-auto flex max-w-[1440px] flex-col gap-2 px-4 pt-6 pb-6 md:px-20 md:pt-10">
+        <SectionTitle id="noticias" titulo="Notícias" link={{ href: "/noticias", texto: "Ver todas" }} />
+        {noticias.length ? (
+          <ul className="divide-y divide-fio">
+            {noticias.map((n) => (
+              <NoticiaLinha key={n.id} noticia={n} />
+            ))}
+          </ul>
+        ) : (
+          <Vazio>Nenhuma notícia publicada ainda.</Vazio>
+        )}
+      </section>
+
+      <section aria-labelledby="jogue" className="mx-auto max-w-[1440px] px-4 pt-8 md:px-20 md:pt-14">
+        <div className="flex flex-col gap-5 border-t border-fio pt-8 pb-4 md:flex-row md:items-end md:justify-between md:pt-10">
+          <div className="flex max-w-[720px] flex-col gap-3">
+            <h2 id="jogue" className="titulo text-6xl leading-[0.9] lg:text-8xl">
+              Jogue com
+              <br />a gente
             </h2>
-            <p className="leading-6 text-texto-2 lg:text-lg lg:leading-7">Quer vestir a camisa do Prado? Chama a gente no WhatsApp e cola no próximo treino.</p>
+            <p className="leading-6 text-texto-2 lg:text-lg">Quer vestir a camisa do Prado? Chama no WhatsApp e cola no próximo treino.</p>
           </div>
           <Button href={WHATSAPP_URL} externo className="shrink-0">
             Chamar no WhatsApp

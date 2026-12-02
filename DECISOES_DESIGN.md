@@ -38,3 +38,24 @@
 | Elenco: card sem foto | **Escudo em marca-d'água** com o número grande em Anton por cima (não usar silhueta). |
 | Elenco: técnico | Felipe Trigueiro (Técnico, sem número) fica no grupo "Comissão técnica", com o mesmo card, sem número e só com o escudo. |
 | Uniformes | As fotos de `referencias/uniformes/` servem só como referência visual; não entram no site. |
+
+## Redesign "Revista de Moda" (02/12/2026)
+
+> Combinado com o Arthur numa sessão de perguntas e respostas (skills impeccable e grilling). **Substitui** as linhas de Hero (desktop e mobile) acima; o resto continua valendo. O contrato da direção está em `.impeccable/surfaces/src-app-page-tsx.md` e o produto em `PRODUCT.md`.
+
+| Tema | Decisão |
+|---|---|
+| Objetivo | Site mais moderno e chamativo, com animações, mantendo todas as funções e as cores. Não pode ficar corporativo nem com cara de template de startup; tem que manter o jeito de bairro. |
+| Direção | **Revista de Moda** (página dupla estilo Brodovitch/Bazaar): a foto "posa", o conteúdo "responde" e um fio turquesa faz a dobra. Os cards de jogos vêm emprestados da direção "Cartaz Recortado" (referência: site do Bayern de Munique). |
+| Fundo | `noite`/`noite-profunda` liso. Sem listras diagonais e sem divisas de fundo. |
+| Divisas | Sempre formas preenchidas com as pontas inteiras (as exportadas do FigCraft vinham cortadas). Usadas só em dois lugares: o recorte da borda de baixo da foto (com uma faixa roxa paralela) e a marca pequena turquesa nos títulos de seção. |
+| Hero (home) | Mobile: foto em cima (~38% da tela) com PRA/DO em Anton enorme e recorte em divisas; abaixo, "Próximo jogo", escudos Prado × adversário, data, local e contagem. Desktop: foto à esquerda em altura total, dobra vertical turquesa, resposta à direita. |
+| Próximo jogo | Mostra os dois escudos (como no site do Bayern). Contagem com dias, horas, minutos e **segundos**; ao zerar vira **"Em andamento"**. |
+| Cards de jogo | Escuros, contorno fino, faixa da competição à esquerda: **turquesa com a logo** do campeonato (subida no Supabase); sem logo, turquesa com o nome; **amistoso, faixa roxa escrito "AMISTOSO"**. O próximo jogo tem borda turquesa pulsando. |
+| Agenda (home) | Faixa horizontal com os 2 últimos resultados e os próximos jogos, centrada no próximo. |
+| Notícias | Lista estilo sumário de revista (capa, data, título em Anton, resumo), não grade de cartões. |
+| Estatísticas | Números numa grade de fios, aproveitamento em destaque turquesa; os números contam de 0 ao entrar na tela. |
+| Elenco | Retrato 3:4 em duotone com o número gigante na base; sem foto, escudo em marca-d'água. |
+| Patrocinadores | Continuam, como "créditos" da edição ("Quem joga com a gente"). No hover, a logo **aumenta 1.3×**. O "Powered by Forge" continua no rodapé. |
+| Cantos | Retos em botões, cards e imagens (sem arredondamento). |
+| Animações | Só CSS, leves, e todas desligam com "reduzir movimento": foto revelada pelo recorte, fio que se desenha, letras do PRA/DO, linha turquesa que varre o topo na troca de página. |

@@ -2,10 +2,10 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 
 const BASE =
-  "inline-flex min-h-12 items-center justify-center gap-2 rounded-md px-7 py-4 text-center text-sm font-extrabold uppercase tracking-[0.06em] transition-colors duration-200";
+  "inline-flex min-h-12 items-center justify-center gap-2 px-7 py-4 text-center text-sm font-extrabold uppercase tracking-[0.08em] transition-colors duration-200";
 const VARIANTES = {
   primario: "bg-turquesa text-noite hover:bg-turquesa-claro",
-  secundario: "border-2 border-turquesa text-branco hover:border-turquesa-claro hover:bg-turquesa/10 hover:text-turquesa-claro",
+  secundario: "border border-turquesa text-branco hover:border-turquesa-claro hover:bg-turquesa/10 hover:text-turquesa-claro",
 };
 
 type Props = {

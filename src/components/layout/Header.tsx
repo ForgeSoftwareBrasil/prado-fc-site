@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { ChevronMark, DivisasFundo } from "@/components/ui/Chevron";
+import { ChevronMark } from "@/components/ui/Chevron";
 import { Button } from "@/components/ui/Button";
 import { INSTAGRAM_URL, NAV, WHATSAPP_URL } from "@/lib/site";
 
@@ -37,8 +37,8 @@ export function Header() {
   }, [aberto]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-roxo bg-noite">
-      <a href="#conteudo" className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:rounded focus:bg-turquesa focus:px-4 focus:py-2 focus:text-noite">
+    <header className="sticky top-0 z-40 border-b border-fio bg-noite-profunda">
+      <a href="#conteudo" className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:bg-turquesa focus:px-4 focus:py-2 focus:text-noite">
         Pular para o conteúdo
       </a>
 
@@ -80,16 +80,15 @@ export function Header() {
           className="flex size-11 flex-col items-center justify-center gap-[5px]"
         >
           <span className="sr-only">Abrir menu</span>
-          <span aria-hidden className="h-[3px] w-6 rounded-sm bg-branco" />
-          <span aria-hidden className="h-[3px] w-6 rounded-sm bg-branco" />
-          <span aria-hidden className="h-[3px] w-6 rounded-sm bg-turquesa" />
+          <span aria-hidden className="h-[3px] w-6 bg-branco" />
+          <span aria-hidden className="h-[3px] w-6 bg-branco" />
+          <span aria-hidden className="h-[3px] w-6 bg-turquesa" />
         </button>
       </div>
 
       {aberto && (
-        <div id="menu-mobile" role="dialog" aria-modal="true" aria-label="Menu" className="fixed inset-0 z-50 flex flex-col overflow-y-auto bg-noite lg:hidden">
-          <DivisasFundo className="-bottom-24 left-1/2 w-[440px] -translate-x-1/2 opacity-50" />
-          <div className="flex h-16 shrink-0 items-center justify-between border-b border-roxo pr-3 pl-4">
+        <div id="menu-mobile" role="dialog" aria-modal="true" aria-label="Menu" className="fixed inset-0 z-50 flex flex-col overflow-y-auto bg-noite-profunda lg:hidden">
+          <div className="flex h-16 shrink-0 items-center justify-between border-b border-fio pr-3 pl-4">
             <Marca pequena />
             <button type="button" onClick={() => setAberto(false)} className="flex size-11 items-center justify-center" autoFocus>
               <span className="sr-only">Fechar menu</span>
@@ -103,7 +102,7 @@ export function Header() {
               {NAV.map((item) => {
                 const atual = ativo(pathname, item.href);
                 return (
-                  <li key={item.href} className="border-b border-roxo">
+                  <li key={item.href} className="border-b border-fio">
                     <Link href={item.href} aria-current={atual ? "page" : undefined} className={`titulo flex items-center justify-between py-4.5 text-4xl ${atual ? "text-turquesa" : ""}`}>
                       {item.texto}
                       {atual && <ChevronMark />}

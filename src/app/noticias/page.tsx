@@ -1,7 +1,8 @@
+import { Seta } from "@/components/ui/Chevron";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { NewsCard } from "@/components/noticias/Noticias";
-import { PageHead } from "@/components/ui/SectionTitle";
+import { NoticiaLinha } from "@/components/noticias/Noticias";
+import { PageHead, Vazio } from "@/components/ui/SectionTitle";
 import { getNoticias } from "@/lib/data/noticias";
 
 export const revalidate = 300;
@@ -17,26 +18,24 @@ export default async function NoticiasPage({ searchParams }: { searchParams: Pro
 
   return (
     <>
-      <PageHead titulo="Notícias" chapeu="Do vestiário" />
-      <div className="mx-auto flex max-w-[1440px] flex-col gap-10 px-4 pt-6 pb-16 md:px-20 md:pt-10 md:pb-24">
+      <PageHead titulo="Notícias" contexto="Do vestiário" />
+      <div className="mx-auto flex max-w-[1440px] flex-col gap-10 px-4 pt-2 pb-16 md:px-20 md:pt-4 md:pb-24">
         {noticias.length ? (
-          <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <ul className="divide-y divide-fio">
             {noticias.map((n) => (
-              <li key={n.id} className="flex">
-                <NewsCard noticia={n} />
-              </li>
+              <NoticiaLinha key={n.id} noticia={n} />
             ))}
           </ul>
         ) : (
-          <p className="rounded-2xl border border-dashed border-roxo px-5 py-8 text-center text-texto-2">Nenhuma notícia publicada ainda.</p>
+          <Vazio>Nenhuma notícia publicada ainda.</Vazio>
         )}
         {total > 1 && (
           <nav aria-label="Paginação" className="flex items-center justify-center gap-6 text-sm font-extrabold">
-            {pagina > 1 && <Link href={`/noticias?pagina=${pagina - 1}`} className="text-turquesa hover:text-turquesa-claro">← Mais recentes</Link>}
+            {pagina > 1 && <Link href={`/noticias?pagina=${pagina - 1}`} className="text-turquesa hover:text-turquesa-claro"><Seta esquerda /> Mais recentes</Link>}
             <span className="text-texto-3">
               Página {pagina} de {total}
             </span>
-            {pagina < total && <Link href={`/noticias?pagina=${pagina + 1}`} className="text-turquesa hover:text-turquesa-claro">Mais antigas →</Link>}
+            {pagina < total && <Link href={`/noticias?pagina=${pagina + 1}`} className="text-turquesa hover:text-turquesa-claro">Mais antigas <Seta /></Link>}
           </nav>
         )}
       </div>

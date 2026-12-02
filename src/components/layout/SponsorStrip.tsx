@@ -8,42 +8,28 @@ function Logo({ p, altura }: { p: Patrocinador; altura: string }) {
   const href = linkDe(p);
   if (!href) return img;
   return (
-    <a href={href} target="_blank" rel="noopener noreferrer" className="transition-opacity hover:opacity-80">
+    <a href={href} target="_blank" rel="noopener noreferrer" className="block transition-transform duration-200 ease-out motion-safe:hover:scale-130 motion-safe:focus-visible:scale-130">
       {img}
       <span className="sr-only"> (abre em nova aba)</span>
     </a>
   );
 }
 
-/** Faixa roxa com as logos brancas dos patrocinadores. */
-export function SponsorStrip({ patrocinadores, compacta }: { patrocinadores: Patrocinador[]; compacta?: boolean }) {
+/** Patrocinadores como os créditos de uma revista: fios finos e logos brancas com espaço. */
+export function SponsorStrip({ patrocinadores }: { patrocinadores: Patrocinador[] }) {
   if (!patrocinadores.length) return null;
-  if (compacta) {
-    return (
-      <section aria-label="Patrocinadores" className="bg-roxo">
-        <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-center gap-x-9 gap-y-4 px-5 py-4.5 md:gap-x-12 md:px-10 md:py-5">
-          <p className="rotulo hidden text-texto-2 md:block">Patrocinadores</p>
-          {patrocinadores.map((p) => (
-            <Logo key={p.id} p={p} altura="h-11 md:h-13" />
-          ))}
-        </div>
-      </section>
-    );
-  }
   return (
-    <section aria-labelledby="patrocinadores" className="bg-roxo">
-      <div className="mx-auto flex max-w-[1440px] flex-col items-center gap-6 px-4 py-10 md:gap-7 md:px-10 md:py-12">
-        <h2 id="patrocinadores" className="rotulo text-texto-2">
-          Quem joga junto
-        </h2>
-        <ul className="flex flex-wrap items-center justify-center gap-x-5 gap-y-6 md:gap-x-18">
-          {patrocinadores.map((p) => (
-            <li key={p.id}>
-              <Logo p={p} altura="h-17 md:h-24" />
-            </li>
-          ))}
-        </ul>
-      </div>
+    <section aria-labelledby="patrocinadores" className="mx-auto max-w-[1440px] px-4 pt-14 pb-4 md:px-20 md:pt-20">
+      <h2 id="patrocinadores" className="rotulo border-t border-fio pt-4 text-texto-3">
+        Quem joga com a gente
+      </h2>
+      <ul className="grid grid-cols-1 divide-y divide-fio sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+        {patrocinadores.map((p) => (
+          <li key={p.id} className="flex items-center justify-center py-8 sm:py-10">
+            <Logo p={p} altura="h-16 md:h-22" />
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

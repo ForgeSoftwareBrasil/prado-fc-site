@@ -13,7 +13,7 @@ function PoweredByForge() {
       className="flex items-center gap-2.5 opacity-60 transition-opacity duration-200 hover:opacity-100 focus-visible:opacity-100"
     >
       <span className="text-xs">Powered by</span>
-      <Image src="/brand/forge-logo-branca.png" alt="Forge Software" width={84} height={44} className="h-11 w-auto" />
+      <Image src="/brand/forge-logo-branca.png" alt="Forge Software" width={83} height={44} />
       <span className="sr-only"> (abre em nova aba)</span>
     </a>
   );
@@ -23,7 +23,7 @@ export async function Footer() {
   const patrocinadores = await getPatrocinadores();
   return (
     <footer className="bg-noite-profunda">
-      <SponsorStrip patrocinadores={patrocinadores} compacta />
+      <SponsorStrip patrocinadores={patrocinadores} />
       <div className="mx-auto flex max-w-[1440px] flex-col gap-8 px-5 pt-10 pb-8 md:flex-row md:items-start md:justify-between md:gap-16 md:px-20 md:pt-16 md:pb-14">
         <div className="flex items-center gap-4 md:gap-5">
           <Image src="/brand/escudo-prado.png" alt="Prado FC" width={72} height={92} className="h-[71px] w-14 md:h-[92px] md:w-[72px]" />
@@ -52,7 +52,7 @@ export async function Footer() {
           <p className="hidden text-[13px] text-texto-3 md:block">Uniformes: MS Esportes</p>
         </div>
       </div>
-      <div className="border-t border-roxo">
+      <div className="border-t border-fio">
         <div className="mx-auto flex max-w-[1440px] flex-col items-start gap-3 px-5 pt-5 pb-7 md:flex-row-reverse md:items-center md:justify-between md:px-20 md:pb-6">
           <PoweredByForge />
           <p className="text-xs text-texto-3">© {new Date().getFullYear()} Prado FC</p>

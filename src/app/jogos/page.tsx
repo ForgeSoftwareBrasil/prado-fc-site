@@ -1,30 +1,25 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { MatchCard } from "@/components/jogos/MatchCard";
-import { ResultCard } from "@/components/jogos/ResultCard";
-import { PageHead, SectionTitle } from "@/components/ui/SectionTitle";
+import { JogoCard } from "@/components/jogos/JogoCard";
+import { PageHead, SectionTitle, Vazio } from "@/components/ui/SectionTitle";
 import { getCompeticoes, getProximosJogos, getResultados } from "@/lib/data/jogos";
 
 export const revalidate = 300;
 export const metadata: Metadata = { title: "Jogos", description: "Próximos jogos e resultados do Prado FC." };
 
-const Vazio = ({ children }: { children: React.ReactNode }) => (
-  <p className="rounded-2xl border border-dashed border-roxo px-5 py-8 text-center text-texto-2">{children}</p>
-);
-
-function Chip({ href, ativo, children }: { href: string; ativo: boolean; children: React.ReactNode }) {
+function Filtro({ href, ativo, children }: { href: string; ativo: boolean; children: React.ReactNode }) {
   return (
     <Link
       href={href}
       aria-current={ativo ? "page" : undefined}
-      className={`rounded-full px-4 py-2.5 text-[13px] leading-[18px] transition-colors ${
-        ativo ? "bg-turquesa font-extrabold text-noite" : "border border-roxo-claro font-semibold hover:border-turquesa-claro hover:text-turquesa-claro"
-      }`}
+      className={`block border-b-2 py-2 text-sm whitespace-nowrap font-extrabold transition-colors ${ativo ? "border-turquesa text-turquesa" : "border-transparent text-texto-2 hover:text-turquesa-claro"}`}
     >
       {children}
     </Link>
   );
 }
+
+const GRADE = "grid items-stretch gap-3 md:grid-cols-2 md:gap-4 xl:grid-cols-3";
 
 export default async function JogosPage({ searchParams }: { searchParams: Promise<{ competicao?: string }> }) {
   const { competicao } = await searchParams;
@@ -35,56 +30,59 @@ export default async function JogosPage({ searchParams }: { searchParams: Promis
   ]);
   // O mesmo nome pode existir em várias temporadas; o filtro é por competição (id)
   const filtro = competicoes.find((c) => c.id === competicao);
+  const variasTemporadas = new Set(competicoes.map((c) => c.temporada)).size > 1;
 
   return (
     <>
-      <PageHead titulo="Jogos" chapeu={filtro ? `${filtro.nome} · ${filtro.temporada}` : `Temporada ${competicoes[0]?.temporada ?? new Date().getFullYear()}`} />
+      <PageHead titulo="Jogos" contexto={filtro ? `${filtro.nome} · ${filtro.temporada}` : `Temporada ${competicoes[0]?.temporada ?? new Date().getFullYear()}`} />
       {competicoes.length > 1 && (
-        <nav aria-label="Filtrar por competição" className="mx-auto max-w-[1440px] px-4 pt-4 pb-2 md:px-20 md:pt-6">
-          <ul className="flex flex-wrap gap-2">
+        <nav aria-label="Filtrar por competição" className="mx-auto max-w-[1440px] px-4 pt-3 md:px-20">
+          <ul className="-mx-4 flex gap-x-6 overflow-x-auto px-4 [scrollbar-width:none] md:mx-0 md:px-0">
             <li>
-              <Chip href="/jogos" ativo={!filtro}>
+              <Filtro href="/jogos" ativo={!filtro}>
                 Todas
-              </Chip>
+              </Filtro>
             </li>
             {competicoes.map((c) => (
               <li key={c.id}>
-                <Chip href={`/jogos?competicao=${c.id}`} ativo={c.id === filtro?.id}>
+                <Filtro href={`/jogos?competicao=${c.id}`} ativo={c.id === filtro?.id}>
                   {c.nome}
-                  {new Set(competicoes.map((x) => x.temporada)).size > 1 && ` ${c.temporada}`}
-                </Chip>
+                  {variasTemporadas && ` ${c.temporada}`}
+                </Filtro>
               </li>
             ))}
           </ul>
         </nav>
       )}
 
-      <section aria-labelledby="proximos" className="mx-auto flex max-w-[1440px] flex-col gap-5 px-4 pt-8 pb-12 md:gap-6 md:px-20 md:pt-10 md:pb-18">
+      <section aria-labelledby="proximos" className="mx-auto flex max-w-[1440px] flex-col gap-5 px-4 pt-10 pb-12 md:gap-6 md:px-20 md:pt-14 md:pb-16">
         <SectionTitle id="proximos" titulo="Próximos" />
         {proximos.length ? (
-          <div className="grid items-start gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {proximos.map((j) => (
-              <MatchCard key={j.id} jogo={j} />
+          <ul className={GRADE}>
+            {proximos.map((j, i) => (
+              <li key={j.id}>
+                <JogoCard jogo={j} destaque={i === 0} detalhes />
+              </li>
             ))}
-          </div>
+          </ul>
         ) : (
           <Vazio>Nenhum jogo agendado{filtro ? " nessa competição" : ""}.</Vazio>
         )}
       </section>
 
-      <section aria-labelledby="resultados" className="bg-noite-profunda">
-        <div className="mx-auto flex max-w-[1440px] flex-col gap-4 px-4 pt-10 pb-14 md:gap-6 md:px-20 md:pt-16 md:pb-22">
-          <SectionTitle id="resultados" titulo="Resultados" />
-          {resultados.length ? (
-            <div className="grid items-start gap-4 md:grid-cols-2 md:gap-6 lg:grid-cols-3">
-              {resultados.map((j) => (
-                <ResultCard key={j.id} jogo={j} />
-              ))}
-            </div>
-          ) : (
-            <Vazio>Nenhum jogo encerrado{filtro ? " nessa competição" : ""}.</Vazio>
-          )}
-        </div>
+      <section aria-labelledby="resultados" className="mx-auto flex max-w-[1440px] flex-col gap-5 px-4 pt-4 pb-14 md:gap-6 md:px-20 md:pb-20">
+        <SectionTitle id="resultados" titulo="Resultados" />
+        {resultados.length ? (
+          <ul className={GRADE}>
+            {resultados.map((j) => (
+              <li key={j.id}>
+                <JogoCard jogo={j} detalhes />
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <Vazio>Nenhum jogo encerrado{filtro ? " nessa competição" : ""}.</Vazio>
+        )}
       </section>
     </>
   );

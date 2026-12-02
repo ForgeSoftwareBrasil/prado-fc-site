@@ -15,33 +15,33 @@ export function Capa({ noticia, sizes, priority, className = "" }: { noticia: No
         fill
         sizes={sizes}
         priority={priority}
-        className={`object-contain p-5 ${noticia.capa_url ? "" : "opacity-15 grayscale"}`}
+        className={`object-contain p-3 ${noticia.capa_url ? "" : "opacity-15 grayscale"}`}
       />
     </div>
   );
 }
 
-export function NewsCard({ noticia }: { noticia: Noticia }) {
+/** Linha do sumário de notícias: data, capa e título (resumo no desktop). */
+export function NoticiaLinha({ noticia: n }: { noticia: Noticia }) {
   return (
-    <article className="group relative flex flex-col overflow-hidden rounded-2xl border border-roxo bg-noite-profunda">
-      <Capa noticia={noticia} sizes="(min-width: 768px) 410px, 100vw" className="h-[200px]" />
-      <div className="flex flex-col gap-3 px-5 pt-5 pb-6">
-        {noticia.publicado_em && (
-          <time dateTime={noticia.publicado_em} className="rotulo text-texto-3">
-            {formatarDataNoticia(noticia.publicado_em)}
+    <li className="group relative grid grid-cols-[96px_1fr] gap-4 py-5 md:grid-cols-[160px_220px_1fr] md:items-center md:gap-10 md:py-7">
+      <Capa noticia={n} sizes="220px" className="aspect-[4/3] md:order-2" />
+      <div className="flex flex-col gap-2 md:contents">
+        {n.publicado_em && (
+          <time dateTime={n.publicado_em} className="rotulo text-texto-3 md:order-1">
+            {formatarDataNoticia(n.publicado_em)}
           </time>
         )}
-        <h3 className="titulo text-2xl leading-[1.1]">
-          <Link href={`/noticias/${noticia.slug}`} className="after:absolute after:inset-0 group-hover:text-turquesa-claro">
-            {noticia.titulo}
-          </Link>
-        </h3>
-        {noticia.resumo && <p className="text-sm leading-5 text-texto-2">{noticia.resumo}</p>}
-        <span aria-hidden className="text-sm font-extrabold text-turquesa">
-          Ler notícia →
-        </span>
+        <div className="flex flex-col gap-2 md:order-3">
+          <h3 className="titulo text-2xl leading-[1.05] md:text-4xl">
+            <Link href={`/noticias/${n.slug}`} className="transition-colors after:absolute after:inset-0 group-hover:text-turquesa-claro">
+              {n.titulo}
+            </Link>
+          </h3>
+          {n.resumo && <p className="hidden max-w-[62ch] leading-6 text-texto-2 md:block">{n.resumo}</p>}
+        </div>
       </div>
-    </article>
+    </li>
   );
 }
 
@@ -71,7 +71,7 @@ export function MarkdownContent({ conteudo }: { conteudo: string }) {
           img: ({ src, alt }) => (
             // Imagens do Markdown têm tamanho desconhecido: <img> simples, com lazy loading
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={typeof src === "string" ? src : ""} alt={alt ?? ""} loading="lazy" className="w-full rounded-xl" />
+            <img src={typeof src === "string" ? src : ""} alt={alt ?? ""} loading="lazy" className="w-full" />
           ),
           blockquote: ({ children }) => <blockquote className="border-l-4 border-turquesa pl-4 text-texto-2">{children}</blockquote>,
         }}

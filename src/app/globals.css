@@ -12,36 +12,36 @@
   --color-texto-3: #8e86a3;
   --color-prata: #a9aeb8;
   --color-roxo-claro: #9b7fd4;
+  /* Fio fino da "revista" */
+  --color-fio: rgb(255 255 255 / 0.14);
 
   /* As variáveis --fonte-* vêm do next/font no layout */
   --font-anton: var(--fonte-anton), Impact, sans-serif;
   --font-sans: var(--fonte-montserrat), system-ui, sans-serif;
   --font-cinzel: var(--fonte-cinzel), serif;
+
+  --ease-saida: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @layer base {
   html {
-    background: var(--color-noite);
+    background: var(--color-noite-profunda);
     color: var(--color-branco);
     color-scheme: dark;
+    scrollbar-color: var(--color-roxo) var(--color-noite-profunda);
   }
   body {
     font-family: var(--font-sans);
     font-weight: 500;
     -webkit-font-smoothing: antialiased;
-    /* Listras diagonais bem discretas (~3%), como nas artes do Instagram */
-    background-image: repeating-linear-gradient(135deg, rgb(255 255 255 / 0.03) 0 2px, transparent 2px 14px);
+  }
+  ::selection {
+    background: var(--color-turquesa);
+    color: var(--color-noite);
   }
   :focus-visible {
-    outline: 3px solid var(--color-turquesa);
+    outline: 2px solid var(--color-turquesa);
     outline-offset: 3px;
-    border-radius: 4px;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-      animation-duration: 0.01ms !important;
-      transition-duration: 0.01ms !important;
-    }
   }
 }
 
@@ -50,21 +50,62 @@
   font-weight: 400;
   text-transform: uppercase;
   line-height: 1;
+  font-variant-numeric: tabular-nums;
 }
 
 @utility rotulo {
-  font-size: 0.75rem;
+  font-size: 0.6875rem;
   line-height: 1rem;
   font-weight: 600;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
 }
 
-/* Entrada suave das seções */
-@keyframes entrar {
-  from { opacity: 0; transform: translateY(12px); }
+/* ---------- Movimento (só quando a pessoa não pediu para reduzir) ---------- */
+
+@keyframes revelar {
+  from { clip-path: inset(100% 0 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+@keyframes letra {
+  from { opacity: 0; transform: translateY(0.35em); }
   to { opacity: 1; transform: none; }
 }
-@utility entrar {
-  animation: entrar 250ms ease-out both;
+@keyframes fio {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes deslize {
+  from { transform: translateY(-40%); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+@keyframes pulso {
+  0%, 100% { box-shadow: 0 0 0 0 rgb(0 181 184 / 0); }
+  40% { box-shadow: 0 0 0 6px rgb(0 181 184 / 0.35); }
+}
+@keyframes varrer {
+  0% { transform: scaleX(0); transform-origin: left; }
+  55% { transform: scaleX(1); transform-origin: left; }
+  56% { transform: scaleX(1); transform-origin: right; }
+  100% { transform: scaleX(0); transform-origin: right; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .anim-revelar { animation: revelar 900ms var(--ease-saida) both; }
+  .anim-letra { animation: letra 600ms var(--ease-saida) both; animation-delay: calc(250ms + var(--i, 0) * 70ms); }
+  .anim-fio { transform-origin: left; animation: fio 700ms var(--ease-saida) 450ms both; }
+  .anim-fio-v { transform-origin: top; animation: fio-v 700ms var(--ease-saida) 450ms both; }
+  .anim-resposta { animation: aparecer 600ms var(--ease-saida) both; animation-delay: calc(900ms + var(--i, 0) * 80ms); }
+  .anim-deslize { display: inline-block; animation: deslize 320ms var(--ease-saida) both; }
+  .anim-pulso { animation: pulso 1200ms ease-out 1400ms 1 both; }
+  .anim-varrer { animation: varrer 650ms var(--ease-saida) both; }
+  .anim-pagina { animation: aparecer 450ms var(--ease-saida) 150ms both; }
+}
+@keyframes fio-v {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
 }

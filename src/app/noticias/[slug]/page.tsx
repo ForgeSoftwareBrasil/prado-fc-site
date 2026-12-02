@@ -1,7 +1,8 @@
+import { Seta } from "@/components/ui/Chevron";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Capa, MarkdownContent, NewsCard } from "@/components/noticias/Noticias";
+import { Capa, MarkdownContent, NoticiaLinha } from "@/components/noticias/Noticias";
 import { SectionTitle } from "@/components/ui/SectionTitle";
 import { getNoticia, getNoticias } from "@/lib/data/noticias";
 import { formatarDataNoticia } from "@/lib/format";
@@ -31,35 +32,38 @@ export default async function NoticiaPage({ params }: Params) {
 
   return (
     <>
-      <article className="mx-auto flex max-w-[800px] flex-col gap-5 px-4 pt-7 pb-12 md:gap-6 md:px-0 md:pt-12 md:pb-20">
+      <article className="mx-auto flex max-w-[1100px] flex-col gap-6 px-4 pt-7 pb-14 md:px-10 md:pt-12 md:pb-20">
         <Link href="/noticias" className="text-sm font-extrabold text-turquesa hover:text-turquesa-claro">
-          <span aria-hidden>← </span>Todas as notícias
+          <Seta esquerda /> Todas as notícias
         </Link>
-        <Capa noticia={noticia} sizes="(min-width: 800px) 800px, 100vw" priority className="h-60 rounded-2xl md:h-100" />
-        {noticia.publicado_em && (
-          <time dateTime={noticia.publicado_em} className="rotulo text-texto-3">
-            {formatarDataNoticia(noticia.publicado_em)}
-          </time>
-        )}
-        <h1 className="titulo text-[38px] md:text-6xl">{noticia.titulo}</h1>
-        {noticia.resumo && <p className="text-lg leading-7 text-texto-2">{noticia.resumo}</p>}
-        <hr className="border-roxo" />
-        <MarkdownContent conteudo={noticia.conteudo_md} />
+        <header className="flex flex-col gap-5">
+          <h1 className="titulo text-[2.75rem] leading-[0.92] text-balance md:text-7xl">{noticia.titulo}</h1>
+          <div className="flex flex-col gap-3 border-t border-turquesa pt-4 md:flex-row md:items-start md:justify-between md:gap-10">
+            {noticia.publicado_em && (
+              <time dateTime={noticia.publicado_em} className="rotulo shrink-0 text-texto-3">
+                {formatarDataNoticia(noticia.publicado_em)}
+              </time>
+            )}
+            {noticia.resumo && <p className="max-w-[56ch] text-lg leading-7 text-texto-2">{noticia.resumo}</p>}
+          </div>
+        </header>
+        <Capa noticia={noticia} sizes="(min-width: 1100px) 1020px, 100vw" priority className="aspect-video" />
+        <div className="mx-auto w-full max-w-[68ch] pt-4">
+          <MarkdownContent conteudo={noticia.conteudo_md} />
+        </div>
       </article>
 
-      <section aria-labelledby="mais" className="bg-noite-profunda">
-        <div className="mx-auto flex max-w-[1440px] flex-col gap-4 px-4 pt-10 pb-12 md:gap-6 md:px-20 md:pt-16 md:pb-22">
-          <SectionTitle id="mais" titulo="Mais notícias" />
-          {outras.length ? (
-            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {outras.map((n) => (
-                <NewsCard key={n.id} noticia={n} />
-              ))}
-            </div>
-          ) : (
-            <p className="text-texto-2">As próximas notícias aparecem aqui. Enquanto isso, acompanhe o Prado no Instagram @pradofcbh.</p>
-          )}
-        </div>
+      <section aria-labelledby="mais" className="mx-auto flex max-w-[1440px] flex-col gap-2 px-4 pb-14 md:px-20 md:pb-22">
+        <SectionTitle id="mais" titulo="Mais notícias" />
+        {outras.length ? (
+          <ul className="divide-y divide-fio">
+            {outras.map((n) => (
+              <NoticiaLinha key={n.id} noticia={n} />
+            ))}
+          </ul>
+        ) : (
+          <p className="py-6 text-texto-2">As próximas notícias aparecem aqui. Enquanto isso, acompanhe o Prado no Instagram @pradofcbh.</p>
+        )}
       </section>
     </>
   );

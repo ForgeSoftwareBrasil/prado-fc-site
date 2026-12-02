@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-02T00:00:00Z",
+  "title": "Design System: Prado FC",
+  "seededFrom": {
+    "world": "brand-identity-canon-brodovitch-bazaar-spread",
+    "name": "Revista de Moda",
+    "seed": "bf00902ba4d739c1"
+  },
+  "extensions": {
+    "colorMeta": {
+      "turquesa": { "role": "primary", "displayName": "Turquesa do Escudo", "canonical": "#00b5b8", "tonalRamp": ["#003637", "#005556", "#007476", "#009497", "#00b5b8", "#5fe3e5", "#a6f0f1", "#e0fbfb"] },
+      "turquesa-claro": { "role": "primary", "displayName": "Turquesa Aceso", "canonical": "#5fe3e5", "tonalRamp": ["#0f3f40", "#1a6365", "#29898b", "#3db2b4", "#5fe3e5", "#8aebec", "#b8f3f4", "#e6fbfb"] },
+      "roxo": { "role": "secondary", "displayName": "Roxo do Uniforme", "canonical": "#4b2e83", "tonalRamp": ["#170c2b", "#2a1950", "#3a2368", "#4b2e83", "#6a4ca6", "#8d74c2", "#b9a9dd", "#e9e3f5"] },
+      "roxo-claro": { "role": "secondary", "displayName": "Lilás de Derrota", "canonical": "#9b7fd4", "tonalRamp": ["#2a1e45", "#43316f", "#5f4797", "#7c62b8", "#9b7fd4", "#b6a0e0", "#d2c5ec", "#efeaf8"] },
+      "noite": { "role": "neutral", "displayName": "Noite", "canonical": "#1a1030", "tonalRamp": ["#0b0615", "#120a22", "#1a1030", "#2a1f45", "#3d3060", "#5a4d7e", "#8a80a6", "#cfc9de"] },
+      "noite-profunda": { "role": "neutral", "displayName": "Noite Profunda", "canonical": "#120a22", "tonalRamp": ["#06030c", "#0c0717", "#120a22", "#1d1335", "#2d214c", "#463a68", "#756b92", "#c2bcd4"] },
+      "branco": { "role": "neutral", "displayName": "Branco", "canonical": "#ffffff", "tonalRamp": ["#2a2a2a", "#4a4a4a", "#6e6e6e", "#949494", "#b9b9b9", "#dadada", "#f0f0f0", "#ffffff"] },
+      "texto-2": { "role": "neutral", "displayName": "Lilás Claro", "canonical": "#cfc6e6", "tonalRamp": ["#36304a", "#524a6b", "#706790", "#9087b0", "#b0a7cd", "#cfc6e6", "#e2dcf0", "#f4f1fa"] },
+      "texto-3": { "role": "neutral", "displayName": "Lilás Cinza", "canonical": "#8e86a3", "tonalRamp": ["#25212e", "#3d3749", "#575066", "#726a84", "#8e86a3", "#aaa3bd", "#c9c4d6", "#ebe9f0"] },
+      "prata": { "role": "neutral", "displayName": "Prata", "canonical": "#a9aeb8", "tonalRamp": ["#2b2d31", "#45484f", "#61656e", "#7f838d", "#a9aeb8", "#c1c5cd", "#d9dce1", "#f1f2f4"] },
+      "fio": { "role": "neutral", "displayName": "Fio", "canonical": "rgb(255 255 255 / 0.14)", "tonalRamp": ["rgb(255 255 255 / 0.04)", "rgb(255 255 255 / 0.08)", "rgb(255 255 255 / 0.14)", "rgb(255 255 255 / 0.22)", "rgb(255 255 255 / 0.32)", "rgb(255 255 255 / 0.45)", "rgb(255 255 255 / 0.6)", "rgb(255 255 255 / 0.8)"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Letreiro", "purpose": "PRA/DO sobre a pose da home; 6.5rem no celular, 11rem no desktop. Uso único." },
+      "headline": { "displayName": "Título de Página", "purpose": "Topo das páginas internas (4.5rem / 8rem), 'Jogue com a gente', o confronto da home." },
+      "title": { "displayName": "Título de Seção", "purpose": "Títulos de seção com a divisa pequena (2rem / 3rem), números da contagem, placares, nomes no retrato." },
+      "body": { "displayName": "Texto", "purpose": "Texto corrido, data e local; 1.125rem no desktop; resumos até 62ch." },
+      "label": { "displayName": "Rótulo", "purpose": "Nomeia um dado ao lado ou abaixo dele: contagem, datas, contexto do card, cabeçalho de tabela. Nunca sobrancelha acima de título." },
+      "button": { "displayName": "Botão", "purpose": "Texto dos botões, caixa alta." },
+      "campanha": { "displayName": "Campanha", "purpose": "Só a frase 'Alguém está de olho.' com a harpia ativa; 28px no celular, 3rem no desktop, prata com 'de olho.' turquesa." }
+    },
+    "shadows": [
+      { "name": "pulso-destaque", "value": "0 0 0 6px rgb(0 181 184 / 0.35)", "purpose": "Anel animado uma única vez em volta do card do próximo jogo (keyframes pulso, 1200ms, atraso 1400ms). Movimento, não elevação." }
+    ],
+    "motion": [
+      { "name": "ease-saida", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Curva de saída de toda animação de entrada." },
+      { "name": "revelar", "value": "clip-path inset(100% 0 0 0) -> inset(0), 900ms ease-saida", "purpose": "A foto-pose se revela de baixo para cima." },
+      { "name": "letra", "value": "opacity 0, translateY(0.35em) -> none, 600ms ease-saida, atraso 250ms + i*70ms", "purpose": "Letras do PRA/DO entram uma a uma." },
+      { "name": "fio", "value": "scaleX(0) -> scaleX(1), 700ms ease-saida, atraso 450ms; fio-v igual em scaleY", "purpose": "O fio turquesa se desenha antes da resposta (horizontal no celular e nas páginas internas, vertical na dobra do desktop)." },
+      { "name": "resposta", "value": "opacity 0, translateY(10px) -> none, 600ms ease-saida, atraso 900ms + i*80ms", "purpose": "Os blocos da resposta entram em sequência depois do fio." },
+      { "name": "deslize", "value": "translateY(-40%), opacity 0 -> none, 320ms ease-saida", "purpose": "Cada dígito da contagem que muda." },
+      { "name": "varrer", "value": "scaleX 0 -> 1 (origem esquerda) -> 0 (origem direita), 650ms ease-saida", "purpose": "Transição única entre páginas: fio turquesa de 3px varre o topo." },
+      { "name": "pagina", "value": "opacity 0, translateY(10px) -> none, 450ms ease-saida, atraso 150ms", "purpose": "Entrada do conteúdo a cada navegação." },
+      { "name": "estado", "value": "color/background/border 200ms", "purpose": "Hover de botões, links e setas." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "max", "value": "1440px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Botão Primário",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Ação principal: 'Jogue com a gente', 'Chamar no WhatsApp', 'Voltar para a home'.",
+      "html": "<a class=\"ds-btn-primario\" href=\"#\">Jogue com a gente</a>",
+      "css": ".ds-btn-primario { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 16px 28px; background: var(--color-turquesa, #00b5b8); color: var(--color-noite, #1a1030); font-family: Montserrat, system-ui, sans-serif; font-size: 0.875rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; border-radius: 0; transition: background-color 200ms; } .ds-btn-primario:hover { background: var(--color-turquesa-claro, #5fe3e5); } .ds-btn-primario:focus-visible { outline: 2px solid var(--color-turquesa, #00b5b8); outline-offset: 3px; }"
+    },
+    {
+      "name": "Botão Secundário",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Ação de apoio em contorno turquesa.",
+      "html": "<a class=\"ds-btn-secundario\" href=\"#\">Ver todos</a>",
+      "css": ".ds-btn-secundario { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 16px 28px; background: transparent; color: #ffffff; border: 1px solid var(--color-turquesa, #00b5b8); font-family: Montserrat, system-ui, sans-serif; font-size: 0.875rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; border-radius: 0; transition: color 200ms, border-color 200ms, background-color 200ms; } .ds-btn-secundario:hover { border-color: var(--color-turquesa-claro, #5fe3e5); color: var(--color-turquesa-claro, #5fe3e5); background: rgb(0 181 184 / 0.1); } .ds-btn-secundario:focus-visible { outline: 2px solid var(--color-turquesa, #00b5b8); outline-offset: 3px; }"
+    },
+    {
+      "name": "Título de Seção",
+      "kind": "custom",
+      "refersTo": "title",
+      "description": "Fio no topo, divisa pequena turquesa, Anton e link com seta preenchida.",
+      "html": "<div class=\"ds-secao\"><h2 class=\"ds-secao-titulo\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 20\" class=\"ds-divisa\" fill=\"currentColor\"><path d=\"M0 8.5 12 0l12 8.5v4.2L12 4.2 0 12.7Z\"/><path d=\"M0 15.3 12 6.8l12 8.5V20l-12-8.5L0 20Z\"/></svg>Agenda</h2><a class=\"ds-secao-link\" href=\"#\">Todos os jogos <svg aria-hidden=\"true\" viewBox=\"0 0 16 12\" width=\"13\" height=\"10\" fill=\"currentColor\"><path d=\"M0 4.6h11.2L7.6 1.5 9.2 0 16 6l-6.8 6-1.6-1.5 3.6-3.1H0Z\"/></svg></a></div>",
+      "css": ".ds-secao { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; border-top: 1px solid var(--color-fio, rgb(255 255 255 / 0.14)); padding-top: 16px; color: #ffffff; } .ds-secao-titulo { display: flex; align-items: center; gap: 12px; margin: 0; font-family: Anton, Impact, sans-serif; font-weight: 400; font-size: 3rem; line-height: 1; text-transform: uppercase; } .ds-divisa { width: 24px; height: 20px; color: var(--color-turquesa, #00b5b8); flex-shrink: 0; } .ds-secao-link { padding-bottom: 4px; font-family: Montserrat, system-ui, sans-serif; font-size: 0.875rem; font-weight: 800; color: var(--color-turquesa, #00b5b8); text-decoration: none; transition: color 200ms; } .ds-secao-link:hover { color: var(--color-turquesa-claro, #5fe3e5); } .ds-secao-link:focus-visible { outline: 2px solid var(--color-turquesa, #00b5b8); outline-offset: 3px; }"
+    },
+    {
+      "name": "Card de Jogo",
+      "kind": "card",
+      "refersTo": "jogo-card",
+      "description": "Card da faixa de jogos: faixa da competição à esquerda, escudos, placar ou data em Anton. Contorno turquesa no próximo jogo.",
+      "html": "<article class=\"ds-jogo\"><div class=\"ds-jogo-faixa\"><span>Liga Mineira</span></div><div class=\"ds-jogo-corpo\"><span class=\"ds-escudo\">PRA</span><div class=\"ds-jogo-centro\"><p class=\"ds-rotulo\">Rodada 3</p><p class=\"ds-placar\">3<span>:</span>1</p><p class=\"ds-rotulo ds-vitoria\">Vitória</p></div><span class=\"ds-escudo\">ADV</span></div></article>",
+      "css": ".ds-jogo { display: flex; min-height: 136px; width: 340px; background: var(--color-noite, #1a1030); border: 1px solid var(--color-fio, rgb(255 255 255 / 0.14)); color: #ffffff; } .ds-jogo:hover { border-color: var(--color-turquesa, #00b5b8); } .ds-jogo-faixa { display: flex; width: 44px; flex-shrink: 0; align-items: center; justify-content: center; background: var(--color-turquesa, #00b5b8); color: var(--color-noite, #1a1030); } .ds-jogo-faixa span { writing-mode: vertical-rl; transform: rotate(180deg); font-family: Montserrat, system-ui, sans-serif; font-size: 0.6875rem; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; } .ds-jogo-corpo { display: flex; flex: 1; align-items: center; justify-content: space-between; gap: 8px; padding: 16px; } .ds-escudo { display: inline-flex; width: 48px; height: 48px; align-items: center; justify-content: center; background: var(--color-roxo-claro, #9b7fd4); color: var(--color-noite, #1a1030); font-family: Anton, Impact, sans-serif; font-size: 13px; } .ds-jogo-centro { display: flex; flex-direction: column; align-items: center; gap: 4px; } .ds-jogo-centro p { margin: 0; } .ds-rotulo { font-family: Montserrat, system-ui, sans-serif; font-size: 0.6875rem; line-height: 1rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--color-texto-3, #8e86a3); } .ds-placar { font-family: Anton, Impact, sans-serif; font-size: 2rem; line-height: 1; font-variant-numeric: tabular-nums; } .ds-placar span { margin: 0 6px; color: var(--color-turquesa, #00b5b8); } .ds-vitoria { color: var(--color-turquesa, #00b5b8); }"
+    },
+    {
+      "name": "Contagem Regressiva",
+      "kind": "custom",
+      "refersTo": "title",
+      "description": "Dias, horas, minutos e segundos entre dois fios; segundos em turquesa.",
+      "html": "<div class=\"ds-contagem\"><div><span class=\"ds-num\">04</span><span class=\"ds-rot\">Dias</span></div><div><span class=\"ds-num\">11</span><span class=\"ds-rot\">Horas</span></div><div><span class=\"ds-num\">27</span><span class=\"ds-rot\">Min</span></div><div><span class=\"ds-num ds-seg\">09</span><span class=\"ds-rot\">Seg</span></div></div>",
+      "css": ".ds-contagem { display: grid; grid-template-columns: repeat(4, 1fr); width: 420px; padding: 12px 0; border-top: 1px solid var(--color-fio, rgb(255 255 255 / 0.14)); border-bottom: 1px solid var(--color-fio, rgb(255 255 255 / 0.14)); color: #ffffff; } .ds-contagem > div { display: flex; flex-direction: column; gap: 4px; } .ds-num { font-family: Anton, Impact, sans-serif; font-size: 3rem; line-height: 1; font-variant-numeric: tabular-nums; } .ds-seg { color: var(--color-turquesa, #00b5b8); } .ds-rot { font-family: Montserrat, system-ui, sans-serif; font-size: 0.6875rem; line-height: 1rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--color-texto-3, #8e86a3); }"
+    },
+    {
+      "name": "Selo de Resultado",
+      "kind": "chip",
+      "refersTo": "result-badge",
+      "description": "V turquesa, E texto-3, D roxo-claro; letra em Anton noite.",
+      "html": "<span class=\"ds-selo ds-selo-v\">V</span> <span class=\"ds-selo ds-selo-e\">E</span> <span class=\"ds-selo ds-selo-d\">D</span>",
+      "css": ".ds-selo { display: inline-flex; width: 32px; height: 32px; align-items: center; justify-content: center; font-family: Anton, Impact, sans-serif; font-size: 1.125rem; color: var(--color-noite, #1a1030); text-transform: uppercase; } .ds-selo-v { background: var(--color-turquesa, #00b5b8); } .ds-selo-e { background: var(--color-texto-3, #8e86a3); } .ds-selo-d { background: var(--color-roxo-claro, #9b7fd4); }"
+    },
+    {
+      "name": "Select de Filtro",
+      "kind": "input",
+      "refersTo": "select",
+      "description": "Filtro de temporada e competição nas Estatísticas.",
+      "html": "<label class=\"ds-campo\"><span class=\"ds-campo-rot\">Temporada</span><span class=\"ds-campo-box\"><select class=\"ds-select\"><option>2026</option></select><svg aria-hidden=\"true\" viewBox=\"0 0 12 8\" class=\"ds-campo-seta\" fill=\"none\" stroke=\"#00b5b8\" stroke-width=\"2.5\"><path d=\"m0 1 6 6 6-6\"/></svg></span></label>",
+      "css": ".ds-campo { display: flex; flex-direction: column; gap: 6px; width: 280px; } .ds-campo-rot { font-family: Montserrat, system-ui, sans-serif; font-size: 0.6875rem; line-height: 1rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--color-texto-2, #cfc6e6); } .ds-campo-box { position: relative; } .ds-select { width: 100%; height: 48px; appearance: none; padding: 0 40px 0 14px; background: var(--color-noite-profunda, #120a22); color: #ffffff; border: 1px solid var(--color-fio, rgb(255 255 255 / 0.14)); border-radius: 0; font-family: Montserrat, system-ui, sans-serif; font-size: 15px; font-weight: 600; transition: border-color 200ms; } .ds-select:hover { border-color: var(--color-turquesa, #00b5b8); } .ds-select:focus-visible { outline: 2px solid var(--color-turquesa, #00b5b8); outline-offset: 3px; } .ds-campo-seta { position: absolute; top: 50%; right: 14px; width: 12px; height: 8px; transform: translateY(-50%); pointer-events: none; }"
+    },
+    {
+      "name": "Navegação Desktop",
+      "kind": "nav",
+      "refersTo": "header",
+      "description": "Cabeçalho de 84px: marca em Anton, links com traço turquesa sob o ativo, botão primário.",
+      "html": "<header class=\"ds-nav\"><span class=\"ds-nav-marca\">Prado FC</span><ul class=\"ds-nav-links\"><li><a href=\"#\" aria-current=\"page\">Jogos</a></li><li><a href=\"#\">Estatísticas</a></li><li><a href=\"#\">Elenco</a></li><li><a href=\"#\">Notícias</a></li></ul></header>",
+      "css": ".ds-nav { display: flex; height: 84px; align-items: center; justify-content: space-between; padding: 0 32px; background: var(--color-noite-profunda, #120a22); border-bottom: 1px solid var(--color-fio, rgb(255 255 255 / 0.14)); color: #ffffff; } .ds-nav-marca { font-family: Anton, Impact, sans-serif; font-size: 26px; text-transform: uppercase; } .ds-nav-links { display: flex; gap: 36px; list-style: none; margin: 0; padding: 0; } .ds-nav-links a { display: flex; flex-direction: column; gap: 6px; padding-top: 8px; color: #ffffff; text-decoration: none; font-family: Montserrat, system-ui, sans-serif; font-size: 15px; font-weight: 600; transition: color 200ms; } .ds-nav-links a::after { content: ''; height: 2px; background: transparent; } .ds-nav-links a:hover { color: var(--color-turquesa-claro, #5fe3e5); } .ds-nav-links a[aria-current=page] { color: var(--color-turquesa, #00b5b8); } .ds-nav-links a[aria-current=page]::after { background: var(--color-turquesa, #00b5b8); } .ds-nav-links a:focus-visible { outline: 2px solid var(--color-turquesa, #00b5b8); outline-offset: 3px; }"
+    },
+    {
+      "name": "Pose com Divisa",
+      "kind": "custom",
+      "refersTo": "display",
+      "description": "Foto em duotone roxo recortada em V na base, com a faixa roxa paralela 8px abaixo.",
+      "html": "<div class=\"ds-pose\"><div class=\"ds-pose-foto\"><span class=\"ds-pose-letreiro\">PRA<br>DO</span></div><svg aria-hidden=\"true\" viewBox=\"0 0 100 100\" preserveAspectRatio=\"none\" class=\"ds-pose-faixa\"><path d=\"M0 78 50 0l50 78v22L50 22 0 100Z\" fill=\"#4b2e83\"/></svg></div>",
+      "css": ".ds-pose { position: relative; width: 360px; height: 300px; --altura-divisa: 44px; margin-bottom: 30px; } .ds-pose-foto { position: absolute; inset: 0; background: #4b2e83; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - var(--altura-divisa)), 0 100%); } .ds-pose-letreiro { position: absolute; left: 16px; bottom: calc(var(--altura-divisa) + 20px); font-family: Anton, Impact, sans-serif; font-size: 5rem; line-height: 0.9; color: #ffffff; text-transform: uppercase; } .ds-pose-faixa { position: absolute; left: 0; right: 0; width: 100%; height: calc(var(--altura-divisa) * 1.28); bottom: calc(-8px - var(--altura-divisa) * 0.28); pointer-events: none; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "A Página Dupla do Bairro",
+    "overview": "O site é uma revista de moda (o spread de Brodovitch na Harper's Bazaar) vestida de Prado. Uma foto posa, a informação responde, e um fio turquesa de 1px faz a dobra entre as duas. A hierarquia vem só do contraste de escala: Anton enorme encostado em rótulos Montserrat minúsculos e espaçados, com muito vazio noite em volta. Nada flutua, nada é arredondado, nada brilha. Os dados do jogo são o conteúdo, e a página muda de estado com o jogo: contagem, \"Em andamento\", placar.\n\nA superfície é escura e plana (noite e noite-profunda, sem listras e sem gradiente). Fotos entram sempre em duotone roxo, para unificar fotos de celular. Estrutura é feita com fios finos (branco a 14% para dividir, turquesa para marcar), nunca com caixas sombreadas. As divisas do escudo aparecem em exatamente dois papéis: o recorte em V da borda inferior da foto-pose (com a faixa roxa paralela por baixo) e a marca pequena turquesa ao lado dos títulos de seção e do item ativo no menu.\n\nO movimento é editorial e curto: a foto se revela de baixo para cima pelo recorte, o fio se desenha antes da resposta, e entre páginas um fio turquesa varre o topo. Todo movimento declarado no CSS vive dentro de `prefers-reduced-motion: no-preference`.",
+    "keyCharacteristics": [
+      "Página dupla: pose (foto) à esquerda e resposta (dados) à direita no desktop; empilhadas no celular.",
+      "Escala como hierarquia: Anton de 11rem a 1.375rem contra rótulos de 11px.",
+      "Fios de 1px no lugar de cartões, sombras e fundos de seção.",
+      "Cantos retos em tudo.",
+      "Duotone roxo em toda fotografia.",
+      "Turquesa é o único acento ativo; roxo é matéria, não sinal."
+    ],
+    "rules": [
+      { "name": "The Texto-sobre-Turquesa Rule", "body": "Qualquer texto ou ícone sobre turquesa é noite. Nunca branco.", "section": "colors" },
+      { "name": "The Selo sem Semáforo Rule", "body": "Vitória, empate e derrota são turquesa, texto-3 e roxo-claro. Verde, amarelo e vermelho não existem neste sistema.", "section": "colors" },
+      { "name": "The Roxo é Matéria Rule", "body": "Roxo preenche fotos, capas e a faixa da divisa; não marca estado, link nem destaque. Quem marca é o turquesa.", "section": "colors" },
+      { "name": "The Escala-é-Hierarquia Rule", "body": "Hierarquia se resolve com o salto de tamanho entre Anton e rótulo, não com peso, cor de fundo ou caixa. Se um nível precisa de destaque, ele cresce.", "section": "typography" },
+      { "name": "The Número-é-Anton Rule", "body": "Todo número que importa (placar, contagem, gols, camisa, artilharia) é Anton.", "section": "typography" },
+      { "name": "The Fio-no-Lugar-da-Sombra Rule", "body": "Quando algo precisa se separar do fundo, ganha um contorno de fio (ou turquesa, se for o destaque). Sombra nunca.", "section": "elevation" }
+    ],
+    "dos": [
+      "**Do** separar com fios de 1px (fio para divisão, turquesa para marcar a dobra ou o destaque).",
+      "**Do** manter cantos retos (0px) em todo elemento novo.",
+      "**Do** passar toda foto pelo duotone roxo (escala de cinza, contraste 110%, roxo a 60% em multiply).",
+      "**Do** usar Anton para todo número e título, e rótulos de 11px a 0.18em para nomear dados.",
+      "**Do** usar a divisa só como recorte da base da pose ou como marca pequena turquesa ao lado de título de seção e item ativo.",
+      "**Do** declarar toda animação dentro de `prefers-reduced-motion: no-preference`, com a curva de saída `cubic-bezier(0.16, 1, 0.3, 1)`."
+    ],
+    "donts": [
+      "**Don't** colocar rótulo-sobrancelha acima de título ou do bloco do jogo; a contagem ou o placar já dizem o que o bloco é.",
+      "**Don't** usar sombra para elevar card, botão ou painel.",
+      "**Don't** usar verde, amarelo ou vermelho para resultado.",
+      "**Don't** pôr texto branco sobre turquesa.",
+      "**Don't** usar listras, gradientes ou fundos de seção coloridos; o fundo é sempre noite.",
+      "**Don't** usar divisas como padrão decorativo, fundo ou separador de seção.",
+      "**Don't** arredondar cantos."
+    ]
+  }
+}

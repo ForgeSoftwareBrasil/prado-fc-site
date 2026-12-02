@@ -22,3 +22,6 @@ export const formatarDataHora = (iso: string) =>
   `${capitalizar(semPonto(diaSemana.format(new Date(iso))))}, ${dataCompleta.format(new Date(iso))} · ${formatarHora(iso)}`;
 /** "12 de nov. de 2026" → "12 nov 2026" */
 export const formatarDataNoticia = (iso: string) => dataExtenso.format(new Date(iso)).replace(/ de /g, " ").replace(".", "");
+const diaLongo = fmt({ weekday: "long", day: "numeric", month: "long" });
+/** "Sábado, 13 de dezembro" */
+export const formatarDiaExtenso = (iso: string) => capitalizar(diaLongo.format(new Date(iso)));
