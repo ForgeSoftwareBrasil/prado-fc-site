@@ -47,7 +47,7 @@ function Pose() {
           {MASCOTE_ATIVA ? (
             <Image src="/mascote/harpia.webp" alt="A harpia, mascote do Prado, pousada no travessão de um gol" fill priority sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover object-[50%_20%]" />
           ) : (
-            <DuotoneImage src="/fotos/elenco-amistoso-pb-roxo.webp" alt="Elenco do Prado FC reunido no campo" sizes="(min-width: 1024px) 50vw, 100vw" priority className="absolute inset-0" />
+            <DuotoneImage src="/fotos/galeria/time-oficial.webp" alt="Time oficial do Prado FC posado no campo" sizes="(min-width: 1024px) 50vw, 100vw" priority className="absolute inset-0" />
           )}
         </div>
       </div>
