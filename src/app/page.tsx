@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { Countdown } from "@/components/jogos/Countdown";
 import { FaixaJogos } from "@/components/jogos/FaixaJogos";
 import { JogoCard } from "@/components/jogos/JogoCard";
@@ -61,19 +62,57 @@ function Pose() {
   );
 }
 
+const NOTICIA_MASCOTE = "/noticias/a-area-tem-dona-harpia-mascote-prado-fc";
+
+/**
+ * A frase da campanha: "A ÁREA TEM" sobe palavra por palavra de dentro de uma máscara,
+ * "DONA." pousa por último (as letras se fecham como asas) e a garra turquesa risca embaixo.
+ */
+function Campanha() {
+  const palavras = ["A", "área", "tem"];
+  return (
+    <div className="flex flex-col gap-3 lg:gap-4">
+      <p className="font-cinzel text-[28px] leading-[1.15] font-semibold tracking-[0.12em] text-[#D9DCE2] uppercase lg:text-5xl">
+        {palavras.map((p, i) => (
+          <span key={p} className="mascara-palavra">
+            <span className="anim-palavra inline-block" style={{ "--i": i } as React.CSSProperties}>
+              {p}
+            </span>
+            {i < palavras.length - 1 && " "}
+          </span>
+        ))}
+        <br />
+        <span className="relative inline-block text-turquesa">
+          <span className="anim-pouso inline-block">Dona.</span>
+          <span aria-hidden className="anim-garra absolute right-[0.3em] -bottom-1 left-0 h-0.5 bg-turquesa lg:-bottom-1.5" />
+        </span>
+      </p>
+      <p className="anim-resposta text-sm leading-5 text-prata lg:text-base" style={{ "--i": 6 } as React.CSSProperties}>
+        <Link
+          href={NOTICIA_MASCOTE}
+          className="group underline decoration-transparent decoration-1 underline-offset-4 hover:text-[#D9DCE2] hover:decoration-turquesa focus-visible:decoration-turquesa motion-safe:transition-colors motion-safe:duration-200"
+        >
+          Conheça a harpia, a nova mascote do Prado{" "}
+          {/* A seta fica presa à última palavra para não sobrar sozinha numa linha */}
+          <span className="whitespace-nowrap">
+            FC.
+            <span aria-hidden className="ml-1.5 inline-block text-turquesa motion-safe:transition-transform motion-safe:duration-200 group-hover:translate-x-1">
+              →
+            </span>
+          </span>
+        </Link>
+      </p>
+    </div>
+  );
+}
+
 /** A "resposta": o próximo jogo (ou o último resultado, se não houver jogo marcado). */
 function Resposta({ proximo, ultimo }: { proximo?: Jogo; ultimo?: Jogo }) {
   const jogo = proximo ?? ultimo;
   const passo = (i: number) => ({ "--i": i }) as React.CSSProperties;
   return (
     <div className="flex flex-1 flex-col gap-5 px-4 pt-9 pb-14 lg:justify-center lg:gap-9 lg:px-16 lg:py-20">
-      {MASCOTE_ATIVA && (
-        <p aria-hidden className="anim-resposta font-cinzel text-[28px] leading-[1.15] font-semibold tracking-[0.12em] text-prata uppercase lg:text-5xl" style={passo(0)}>
-          Alguém está
-          <br />
-          <span className="text-turquesa">de olho.</span>
-        </p>
-      )}
+      {MASCOTE_ATIVA && <Campanha />}
 
       <div aria-hidden className="anim-fio h-px bg-turquesa" />
 

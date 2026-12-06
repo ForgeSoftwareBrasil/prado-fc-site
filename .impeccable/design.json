@@ -28,7 +28,7 @@
       "body": { "displayName": "Texto", "purpose": "Texto corrido, data e local; 1.125rem no desktop; resumos até 62ch." },
       "label": { "displayName": "Rótulo", "purpose": "Nomeia um dado ao lado ou abaixo dele: contagem, datas, contexto do card, cabeçalho de tabela. Nunca sobrancelha acima de título." },
       "button": { "displayName": "Botão", "purpose": "Texto dos botões, caixa alta." },
-      "campanha": { "displayName": "Campanha", "purpose": "Só a frase 'Alguém está de olho.' com a harpia ativa; 28px no celular, 3rem no desktop, prata com 'de olho.' turquesa." }
+      "campanha": { "displayName": "Campanha", "purpose": "Só a frase 'A área tem dona.' com a harpia ativa; 28px no celular, 3rem no desktop, #D9DCE2 com 'dona.' turquesa." }
     },
     "shadows": [
       { "name": "pulso-destaque", "value": "0 0 0 6px rgb(0 181 184 / 0.35)", "purpose": "Anel animado uma única vez em volta do card do próximo jogo (keyframes pulso, 1200ms, atraso 1400ms). Movimento, não elevação." }

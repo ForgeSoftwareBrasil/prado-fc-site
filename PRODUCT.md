@@ -46,7 +46,7 @@ Mantidos no redesenho de dezembro/2026 (decisão do Arthur):
 - **Texto sobre turquesa é sempre `noite`.** Selos V/E/D: turquesa / texto-3 / roxo-claro, nunca verde, amarelo ou vermelho.
 - **Escudo** como imagem onde "PRADO FC" aparece em destaque (a fonte do escudo é comercial).
 - **Anton** para números e placares (a voz do clube no Instagram).
-- **A harpia** (sem nome; nunca inventar um). Frase de campanha: "ALGUÉM ESTÁ DE OLHO."
+- **A harpia** (sem nome; nunca inventar um). Frase de campanha: "A ÁREA TEM DONA."
 - Lema: "Foco, garra e amizade". Tom: textos curtos, linguagem do bairro.
 - O site pode ter linguagem própria, mais ambiciosa que as artes do Instagram, desde que cor, escudo, Anton e harpia digam "Prado" em menos de um segundo.
 

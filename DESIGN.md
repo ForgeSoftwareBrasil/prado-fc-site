@@ -162,7 +162,7 @@ Uma noite roxa quase preta, um turquesa elétrico como única voz ativa e lilase
 
 **Display Font:** Anton (com Impact, sans-serif)
 **Body Font:** Montserrat 500/600/800 (com system-ui, sans-serif)
-**Campaign Font:** Cinzel 600 (com serif), só para "Alguém está de olho."
+**Campaign Font:** Cinzel 600 (com serif), só para "A área tem dona."
 
 **Character:** Anton condensado e em caixa alta é a voz do clube no Instagram e carrega todo número, placar e título. Montserrat fica pequena, firme e espaçada, como o crédito de uma revista.
 

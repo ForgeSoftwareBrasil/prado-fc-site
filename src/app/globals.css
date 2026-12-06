@@ -105,6 +105,27 @@
   .anim-varrer { animation: varrer 650ms var(--ease-saida) both; }
   .anim-pagina { animation: aparecer 450ms var(--ease-saida) 150ms both; }
 }
+/* Campanha da mascote: máscara com folga em cima para os acentos do Cinzel (Á) */
+.mascara-palavra {
+  display: inline-block;
+  white-space: pre;
+  clip-path: inset(-0.5em -0.2em 0 -0.2em);
+}
+@keyframes palavra {
+  from { transform: translateY(110%); }
+  to { transform: none; }
+}
+@keyframes pouso {
+  0% { opacity: 0; transform: translateY(-0.45em); letter-spacing: 0.6em; }
+  55% { opacity: 1; }
+  100% { opacity: 1; transform: none; letter-spacing: 0.12em; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .anim-palavra { animation: palavra 700ms var(--ease-saida) both; animation-delay: calc(850ms + var(--i, 0) * 90ms); }
+  .anim-pouso { animation: pouso 1000ms var(--ease-saida) 1150ms both; }
+  .anim-garra { transform-origin: left; animation: fio 550ms var(--ease-saida) 1750ms both; }
+}
+
 @keyframes fio-v {
   from { transform: scaleY(0); }
   to { transform: scaleY(1); }

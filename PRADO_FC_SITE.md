@@ -463,7 +463,9 @@ Carregar as fontes com `next/font/google`.
 
 - Harpia realista com olhos turquesa, pousada no travessão de um gol (`/mascote/harpia.webp`).
 - **Ainda não tem nome.** Não invente um nome. Use apenas "a harpia" se precisar de texto.
-- Na seção da mascote, pode-se usar a frase da campanha de lançamento: **"ALGUÉM ESTÁ DE OLHO."** (Cinzel; "DE OLHO." em turquesa).
+- Na seção da mascote, a frase da campanha é **"A ÁREA TEM DONA."** (Cinzel 600; "A ÁREA TEM" em `#D9DCE2` e "DONA." em turquesa `#00B5B8`).
+- Logo abaixo, em texto menor (Montserrat, `#A9AEB8`): "Conheça a harpia, a nova mascote do Prado FC.", com link para `/noticias/a-area-tem-dona-harpia-mascote-prado-fc`.
+- A frase antiga da campanha de lançamento foi aposentada e não deve voltar ao site.
 
 ---
 
