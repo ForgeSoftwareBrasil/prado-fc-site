@@ -118,6 +118,11 @@ function Resposta({ proximo, ultimo }: { proximo?: Jogo; ultimo?: Jogo }) {
 
       {jogo ? (
         <>
+          {!proximo && ultimo?.status === "encerrado" && (
+            <p className="anim-resposta rotulo text-turquesa" style={passo(0)}>
+              Nosso último resultado
+            </p>
+          )}
           <div className="anim-resposta flex items-center justify-between" style={passo(1)}>
             <span className={CREST}>
               <TeamCrest {...PRADO} tamanho={128} />
